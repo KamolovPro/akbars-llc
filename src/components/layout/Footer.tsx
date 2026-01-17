@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Truck, Phone, Mail, MapPin, Facebook, Linkedin, Twitter, Instagram } from "lucide-react";
+import { Truck, Phone, Mail, MapPin, Facebook, Linkedin, Twitter, Instagram, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import { Button } from "@/components/ui/button";
 
 const socialIcons = {
   facebook: Facebook,
@@ -14,18 +15,63 @@ export function Footer() {
 
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="container py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Truck className="h-8 w-8 text-accent" />
-              <span className="font-display text-xl font-bold">{company.name}</span>
+      {/* CTA Section */}
+      <div className="border-b border-primary-foreground/10">
+        <div className="container py-16">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">
+                Ready to Ship?
+              </h2>
+              <p className="text-primary-foreground/70 text-lg">
+                Get your free quote in minutes and experience reliable freight delivery.
+              </p>
             </div>
-            <p className="text-primary-foreground/80 mb-4">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                asChild 
+                size="lg"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8"
+              >
+                <Link to="/get-a-quote" className="flex items-center gap-2">
+                  Get Free Quote
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button 
+                asChild 
+                size="lg"
+                variant="outline"
+                className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold px-8"
+              >
+                <a href={`tel:${contact.phoneRaw}`}>
+                  <Phone className="h-5 w-5 mr-2" />
+                  Call Now
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Footer */}
+      <div className="container py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          {/* Company Info */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center">
+                <Truck className="h-7 w-7 text-accent-foreground" />
+              </div>
+              <div>
+                <span className="font-display text-xl font-bold">{company.name}</span>
+                <p className="text-xs text-primary-foreground/60">Logistics & Transport</p>
+              </div>
+            </div>
+            <p className="text-primary-foreground/70 mb-6 leading-relaxed">
               {company.description}
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {Object.entries(social).map(([key, url]) => {
                 const Icon = socialIcons[key as keyof typeof socialIcons];
                 return (
@@ -34,7 +80,7 @@ export function Footer() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary-foreground/70 hover:text-accent transition-colors"
+                    className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center text-primary-foreground/70 hover:bg-accent hover:text-accent-foreground transition-colors"
                   >
                     <Icon className="h-5 w-5" />
                   </a>
@@ -45,74 +91,92 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-display text-lg font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/drive-with-us" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                  Drive With Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/get-a-quote" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                  Get A Quote
-                </Link>
-              </li>
-              <li>
-                <Link to="/contacts" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                  Contacts
-                </Link>
-              </li>
+            <h3 className="font-display text-lg font-bold mb-6">Quick Links</h3>
+            <ul className="space-y-4">
+              {[
+                { name: "Home", href: "/" },
+                { name: "Drive With Us", href: "/drive-with-us" },
+                { name: "Get A Quote", href: "/get-a-quote" },
+                { name: "Contacts", href: "/contacts" },
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    to={link.href} 
+                    className="text-primary-foreground/70 hover:text-accent transition-colors flex items-center gap-2 group"
+                  >
+                    <ArrowRight className="h-4 w-4 opacity-0 -ml-6 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact Info */}
           <div>
-            <h3 className="font-display text-lg font-semibold mb-4">Contact Us</h3>
-            <ul className="space-y-3">
+            <h3 className="font-display text-lg font-bold mb-6">Contact Us</h3>
+            <ul className="space-y-4">
               <li>
                 <a
                   href={`tel:${contact.phoneRaw}`}
-                  className="flex items-center gap-2 text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="flex items-start gap-3 text-primary-foreground/70 hover:text-accent transition-colors group"
                 >
-                  <Phone className="h-4 w-4 flex-shrink-0" />
-                  {contact.phone}
+                  <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-primary-foreground">{contact.phone}</p>
+                    <p className="text-sm">{workingHours.dispatch}</p>
+                  </div>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="flex items-center gap-2 text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="flex items-start gap-3 text-primary-foreground/70 hover:text-accent transition-colors group"
                 >
-                  <Mail className="h-4 w-4 flex-shrink-0" />
-                  {contact.email}
+                  <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-primary-foreground">{contact.email}</p>
+                    <p className="text-sm">Dispatch: {contact.dispatchEmail}</p>
+                  </div>
                 </a>
               </li>
-              <li className="flex items-start gap-2 text-primary-foreground/80">
-                <MapPin className="h-4 w-4 flex-shrink-0 mt-1" />
-                <span>
-                  {contact.address.street}<br />
-                  {contact.address.city}, {contact.address.state} {contact.address.zip}
-                </span>
+              <li className="flex items-start gap-3 text-primary-foreground/70">
+                <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-semibold text-primary-foreground">
+                    {contact.address.city}, {contact.address.state}
+                  </p>
+                  <p className="text-sm">{contact.address.street}, {contact.address.zip}</p>
+                </div>
               </li>
             </ul>
           </div>
 
           {/* Hours & Licenses */}
           <div>
-            <h3 className="font-display text-lg font-semibold mb-4">Business Hours</h3>
-            <ul className="space-y-2 text-primary-foreground/80 mb-4">
-              <li>{workingHours.weekdays}</li>
-              <li>{workingHours.weekend}</li>
-              <li className="text-accent font-medium">{workingHours.dispatch}</li>
-            </ul>
-            <div className="pt-4 border-t border-primary-foreground/20">
-              <p className="text-sm text-primary-foreground/70">
-                USDOT: {licenses.usdot} | MC: {licenses.mc}
+            <h3 className="font-display text-lg font-bold mb-6">Business Hours</h3>
+            <div className="space-y-4 mb-8">
+              <div className="p-4 rounded-xl bg-primary-foreground/5">
+                <p className="font-medium text-primary-foreground">{workingHours.weekdays}</p>
+              </div>
+              <div className="p-4 rounded-xl bg-primary-foreground/5">
+                <p className="font-medium text-primary-foreground">{workingHours.weekend}</p>
+              </div>
+              <div className="p-4 rounded-xl bg-accent/20">
+                <p className="font-semibold text-accent">{workingHours.dispatch}</p>
+              </div>
+            </div>
+            <div className="p-4 rounded-xl border border-primary-foreground/20">
+              <p className="text-sm text-primary-foreground/60 mb-2">Licensed & Insured</p>
+              <p className="font-mono text-sm">
+                USDOT: {licenses.usdot}<br />
+                MC: {licenses.mc}
               </p>
             </div>
           </div>
@@ -120,10 +184,10 @@ export function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-primary-foreground/20">
-        <div className="container py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/70">
+      <div className="border-t border-primary-foreground/10">
+        <div className="container py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/60">
           <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
-          <div className="flex gap-6">
+          <div className="flex gap-8">
             <Link to="/terms-and-conditions" className="hover:text-accent transition-colors">
               Terms & Conditions
             </Link>

@@ -2,51 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
 
-/* TransLogix Design System - Professional Trucking Company */
+/* TransLogix Design System - Premium Trucking Company */
 
 @layer base {
   :root {
-    /* Core brand colors - Deep Navy & Orange */
-    --background: 210 20% 98%;
-    --foreground: 215 25% 15%;
+    /* Core brand colors - Deep Navy & Vibrant Orange */
+    --background: 210 25% 98%;
+    --foreground: 215 30% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
+    --card-foreground: 215 30% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
+    --popover-foreground: 215 30% 12%;
 
-    /* Primary - Deep Navy Blue (Trust & Professionalism) */
-    --primary: 215 50% 23%;
+    /* Primary - Deep Navy Blue (Trust & Authority) */
+    --primary: 215 55% 18%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Light Gray Blue */
+    /* Secondary - Cool Gray */
     --secondary: 210 20% 96%;
-    --secondary-foreground: 215 25% 25%;
+    --secondary-foreground: 215 30% 20%;
 
     /* Muted tones */
-    --muted: 210 15% 93%;
-    --muted-foreground: 215 15% 45%;
+    --muted: 210 18% 94%;
+    --muted-foreground: 215 12% 50%;
 
-    /* Accent - Bright Orange (Energy & Visibility) */
-    --accent: 28 95% 53%;
+    /* Accent - Vibrant Orange (Energy & Action) */
+    --accent: 24 100% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 215 50% 23%;
+    --border: 214 25% 90%;
+    --input: 214 25% 90%;
+    --ring: 24 100% 50%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     /* Custom tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(215 50% 18%) 0%, hsl(215 45% 28%) 100%);
-    --card-shadow: 0 4px 20px -4px hsl(215 50% 23% / 0.12);
-    --card-shadow-hover: 0 8px 30px -4px hsl(215 50% 23% / 0.18);
+    --hero-overlay: linear-gradient(135deg, hsl(215 55% 12% / 0.85) 0%, hsl(215 45% 22% / 0.75) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(215 55% 18% / 0.08);
+    --card-shadow-hover: 0 12px 40px -8px hsl(215 55% 18% / 0.15);
+    --card-shadow-lg: 0 20px 50px -12px hsl(215 55% 18% / 0.2);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -59,33 +60,33 @@
   }
 
   .dark {
-    --background: 215 30% 10%;
-    --foreground: 210 20% 95%;
+    --background: 215 35% 8%;
+    --foreground: 210 20% 96%;
 
-    --card: 215 30% 14%;
-    --card-foreground: 210 20% 95%;
+    --card: 215 30% 12%;
+    --card-foreground: 210 20% 96%;
 
-    --popover: 215 30% 14%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 215 30% 12%;
+    --popover-foreground: 210 20% 96%;
 
-    --primary: 28 95% 53%;
-    --primary-foreground: 215 30% 10%;
+    --primary: 24 100% 50%;
+    --primary-foreground: 215 35% 8%;
 
-    --secondary: 215 25% 20%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 215 30% 16%;
+    --secondary-foreground: 210 20% 92%;
 
-    --muted: 215 25% 18%;
-    --muted-foreground: 210 15% 60%;
+    --muted: 215 28% 14%;
+    --muted-foreground: 210 15% 55%;
 
-    --accent: 28 95% 53%;
-    --accent-foreground: 215 30% 10%;
+    --accent: 24 100% 50%;
+    --accent-foreground: 215 35% 8%;
 
     --destructive: 0 62% 30%;
-    --destructive-foreground: 210 20% 95%;
+    --destructive-foreground: 210 20% 96%;
 
-    --border: 215 25% 22%;
-    --input: 215 25% 22%;
-    --ring: 28 95% 53%;
+    --border: 215 28% 18%;
+    --input: 215 28% 18%;
+    --ring: 24 100% 50%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -103,6 +104,10 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
@@ -110,23 +115,81 @@
   h1, h2, h3, h4 {
     @apply font-display font-bold tracking-tight;
   }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1];
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl leading-[1.15];
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
 }
 
 @layer utilities {
-  .hero-gradient {
-    background: var(--hero-gradient);
+  .hero-overlay {
+    background: var(--hero-overlay);
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-orange-400;
   }
 
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
   }
 
-  .animate-slide-up {
-    animation: slideUp 0.6s ease-out forwards;
+  .container-narrow {
+    @apply max-w-5xl mx-auto;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20;
+  }
+
+  /* Premium card styles */
+  .premium-card {
+    @apply bg-card rounded-2xl border border-border/50 shadow-card transition-all duration-300;
+  }
+
+  .premium-card:hover {
+    @apply shadow-card-hover -translate-y-1;
+  }
+
+  /* Accent border gradient */
+  .accent-border {
+    @apply relative;
+  }
+
+  .accent-border::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl bg-accent;
+  }
+
+  /* Stats counter style */
+  .stat-number {
+    @apply text-5xl md:text-6xl lg:text-7xl font-display font-black tracking-tight;
+  }
+
+  /* Badge styles */
+  .badge-accent {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-accent/10 text-accent;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
   }
 }
 
@@ -135,13 +198,62 @@
   to { opacity: 1; }
 }
 
-@keyframes slideUp {
+@keyframes scaleIn {
   from { 
     opacity: 0; 
-    transform: translateY(20px); 
+    transform: scale(0.95); 
   }
   to { 
     opacity: 1; 
-    transform: translateY(0); 
+    transform: scale(1); 
   }
 }
+
+@keyframes slideInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes slideInRight {
+  from { 
+    opacity: 0; 
+    transform: translateX(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
