@@ -4,38 +4,38 @@
 export const siteConfig = {
   // Company Information
   company: {
-    name: "TransLogix",
-    tagline: "Reliable Freight Solutions",
-    description: "Professional trucking and logistics services across the United States. Safe, reliable, and on-time delivery.",
+    name: "Fair and Fast Logistics",
+    tagline: "Cost-effective logistics solutions",
+    description: "We've built a reputation for providing reliable, efficient, and cost-effective logistics solutions to businesses of all sizes.",
   },
 
   // Contact Information
   contact: {
-    phone: "+1 (800) 555-0199",
-    phoneRaw: "+18005550199",
-    email: "info@translogix.com",
-    dispatchEmail: "dispatch@translogix.com",
+    phone: "331-258-8880",
+    phoneRaw: "+13312588880",
+    email: "dispatch@fairandfastlogistics.com",
+    dispatchEmail: "dispatch@fairandfastlogistics.com",
     address: {
-      street: "1234 Industrial Blvd",
-      city: "Chicago",
+      street: "123 W Washington St, Ste 323",
+      city: "Oswego",
       state: "IL",
-      zip: "60601",
+      zip: "60543",
       country: "USA",
     },
   },
 
   // License Numbers
   licenses: {
-    usdot: "1234567",
-    mc: "987654",
+    usdot: "4152133",
+    mc: "1604573",
   },
 
   // Social Media Links
   social: {
-    facebook: "https://facebook.com/translogix",
-    linkedin: "https://linkedin.com/company/translogix",
-    twitter: "https://twitter.com/translogix",
-    instagram: "https://instagram.com/translogix",
+    facebook: "https://facebook.com/fairandfastlogistics",
+    linkedin: "https://linkedin.com/company/fairandfastlogistics",
+    twitter: "https://twitter.com/fairfastlogis",
+    instagram: "https://instagram.com/fairandfastlogistics",
   },
 
   // Working Hours
@@ -48,12 +48,12 @@ export const siteConfig = {
   // Driver Benefits (for Drive With Us page)
   driverBenefits: [
     "Competitive pay per mile",
-    "Weekly home time",
+    "Clean inspection bonuses",
     "Health, dental & vision insurance",
     "401(k) retirement plan",
     "Paid vacation & holidays",
-    "Modern equipment (2022+ trucks)",
-    "Fuel card & EZ-Pass provided",
+    "Modern equipment (newest trucks)",
+    "Fuel card provided",
     "Direct deposit every Friday",
   ],
 
@@ -79,10 +79,42 @@ export const siteConfig = {
 
   // Stats for homepage
   stats: [
-    { value: "15+", label: "Years Experience" },
-    { value: "500+", label: "Trucks in Fleet" },
-    { value: "48", label: "States Covered" },
-    { value: "99.2%", label: "On-Time Delivery" },
+    { value: "6+", label: "Years of Experience" },
+    { value: "10000+", label: "Cargos Delivered" },
+    { value: "99%", label: "US ZIP Codes Covered" },
+    { value: "100+", label: "Newest Trucks in Fleet" },
+  ],
+
+  // FAQ items
+  faq: [
+    {
+      question: "What incentives do you offer for drivers?",
+      answer: "We provide bonuses to each driver for maintaining a clean inspection record, on-time delivery performance, and safe driving habits."
+    },
+    {
+      question: "What kind of support do drivers receive?",
+      answer: "Our dedicated dispatch team is available 24/7 to assist with any inquiries or issues. We provide real-time support to ensure your operations run smoothly."
+    },
+    {
+      question: "What types of trucks are in the Fair and Fast Logistics fleet?",
+      answer: "Our fleet consists of modern, well-maintained trucks including dry vans, refrigerated trailers, and flatbeds. All trucks are equipped with the latest safety and tracking technology."
+    },
+    {
+      question: "What discounts are available for owner-operators?",
+      answer: "We offer competitive fuel discounts, maintenance program discounts, and insurance rate benefits for our owner-operators."
+    },
+    {
+      question: "What are the qualifications required for hiring drivers?",
+      answer: "We require a valid Class A CDL, clean driving record, ability to pass DOT physical and drug screen, and must be at least 23 years old."
+    },
+    {
+      question: "What if a driver lacks experience?",
+      answer: "We welcome new drivers! While experience is preferred, we offer training programs for drivers with valid CDL who are eager to learn and grow with our company."
+    },
+    {
+      question: "What types of loads do you handle?",
+      answer: "We handle a wide variety of freight including dry goods, refrigerated cargo, oversized loads, and specialized shipments across all 48 continental states."
+    },
   ],
 } as const;
 

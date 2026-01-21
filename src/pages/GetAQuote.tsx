@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { CheckCircle, Send, Phone, Clock, Shield, ArrowRight } from "lucide-react";
+import { CheckCircle, Send, Phone, Clock, Shield } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { siteConfig } from "@/config/siteConfig";
 import { useToast } from "@/hooks/use-toast";
 
@@ -26,6 +28,7 @@ const GetAQuote = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -97,13 +100,13 @@ const GetAQuote = () => {
             variants={stagger}
           >
             <motion.span variants={fadeInUp} className="badge-accent mb-6 inline-block">
-              Free Quote
+              Get Shipping Rate
             </motion.span>
             <motion.h1 variants={fadeInUp} className="text-primary-foreground mb-6">
-              Get Your Free Freight Quote
+              Are you seeking a reliable and cost-effective freight shipping solution?
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-xl text-primary-foreground/80">
-              Tell us about your freight needs and we'll provide a competitive quote within 24 hours. No obligation, no hidden fees.
+              Look no further! Request a quote today.
             </motion.p>
           </motion.div>
         </div>
@@ -122,9 +125,13 @@ const GetAQuote = () => {
               variants={stagger}
             >
               <motion.div variants={fadeInUp} className="bg-card rounded-3xl p-8 md:p-10 shadow-card-lg border border-border/50">
-                <h2 className="text-2xl font-display font-bold text-foreground mb-8">
-                  Shipment Details
+                <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+                  Logistics Shipment Rate Request
                 </h2>
+                <p className="text-muted-foreground mb-8">
+                  We specialize in providing tailored shipping quotes for all types of FTL shipping modes, perfectly suited to your business needs. Our competitive rates and flexible services ensure an optimal shipping experience. Partner with {siteConfig.company.name} for efficient and professional freight transportation services.
+                </p>
+                
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
@@ -236,6 +243,18 @@ const GetAQuote = () => {
                     />
                   </div>
 
+                  {/* SMS Consent */}
+                  <div className="flex items-start space-x-3 p-4 bg-muted rounded-xl">
+                    <Checkbox 
+                      id="smsConsent" 
+                      checked={smsConsent}
+                      onCheckedChange={(checked) => setSmsConsent(checked as boolean)}
+                    />
+                    <Label htmlFor="smsConsent" className="text-sm text-muted-foreground cursor-pointer leading-relaxed">
+                      I agree to be contacted by {siteConfig.company.name} via SMS. To opt-out, you can reply 'stop' at any time. <Link to="/privacy-policy" className="text-accent hover:underline">Privacy Policy</Link>
+                    </Label>
+                  </div>
+
                   <Button 
                     type="submit" 
                     size="lg" 
@@ -246,7 +265,7 @@ const GetAQuote = () => {
                       "Sending..."
                     ) : (
                       <>
-                        Submit Quote Request
+                        Request a quote
                         <Send className="ml-2 h-5 w-5" />
                       </>
                     )}
