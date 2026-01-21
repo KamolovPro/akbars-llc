@@ -64,8 +64,8 @@ export function Footer() {
                 <Truck className="h-7 w-7 text-accent-foreground" />
               </div>
               <div>
-                <span className="font-display text-xl font-bold">{company.name}</span>
-                <p className="text-xs text-primary-foreground/60">Logistics & Transport</p>
+                <span className="font-display text-xl font-bold">Fair and Fast</span>
+                <p className="text-xs text-primary-foreground/60">Logistics</p>
               </div>
             </div>
             <p className="text-primary-foreground/70 mb-6 leading-relaxed">

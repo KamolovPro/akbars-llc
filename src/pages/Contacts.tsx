@@ -1,9 +1,16 @@
-import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { Phone, Mail, MapPin, ArrowRight, Send } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
 import { siteConfig } from "@/config/siteConfig";
+import { useToast } from "@/hooks/use-toast";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -19,7 +26,18 @@ const stagger = {
 };
 
 const Contacts = () => {
-  const { contact, workingHours, licenses } = siteConfig;
+  const { toast } = useToast();
+  const { contact } = siteConfig;
+  const [contactType, setContactType] = useState("driver");
+  const [smsConsent, setSmsConsent] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Message Sent!",
+      description: "We'll get back to you as soon as possible.",
+    });
+  };
 
   return (
     <Layout>
@@ -38,234 +56,176 @@ const Contacts = () => {
             variants={stagger}
           >
             <motion.span variants={fadeInUp} className="badge-accent mb-6 inline-block">
-              Get In Touch
+              Contact us
             </motion.span>
             <motion.h1 variants={fadeInUp} className="text-primary-foreground mb-6">
-              Contact Us
+              {siteConfig.company.name} — {siteConfig.company.tagline}
             </motion.h1>
-            <motion.p variants={fadeInUp} className="text-xl text-primary-foreground/80">
-              Get in touch with our team. We're here to help with all your freight needs.
-            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Cards Section */}
-      <section className="relative -mt-16 z-20 pb-20">
-        <div className="container">
-          <motion.div 
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {/* Phone */}
-            <motion.div 
-              variants={fadeInUp}
-              className="bg-card rounded-2xl p-6 shadow-card-lg border border-border/50 text-center hover:shadow-card-hover transition-shadow"
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Phone className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="font-display font-bold text-foreground text-lg mb-2">Phone</h3>
-              <a 
-                href={`tel:${contact.phoneRaw}`}
-                className="text-accent hover:underline font-semibold text-lg"
-              >
-                {contact.phone}
-              </a>
-              <p className="text-sm text-muted-foreground mt-2">
-                {workingHours.dispatch}
-              </p>
-            </motion.div>
-
-            {/* Email */}
-            <motion.div 
-              variants={fadeInUp}
-              className="bg-card rounded-2xl p-6 shadow-card-lg border border-border/50 text-center hover:shadow-card-hover transition-shadow"
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Mail className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="font-display font-bold text-foreground text-lg mb-2">Email</h3>
-              <a 
-                href={`mailto:${contact.email}`}
-                className="text-accent hover:underline font-semibold break-all"
-              >
-                {contact.email}
-              </a>
-              <p className="text-sm text-muted-foreground mt-2">
-                Dispatch: {contact.dispatchEmail}
-              </p>
-            </motion.div>
-
-            {/* Address */}
-            <motion.div 
-              variants={fadeInUp}
-              className="bg-card rounded-2xl p-6 shadow-card-lg border border-border/50 text-center hover:shadow-card-hover transition-shadow"
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <MapPin className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="font-display font-bold text-foreground text-lg mb-2">Address</h3>
-              <p className="text-muted-foreground">
-                {contact.address.street}<br />
-                {contact.address.city}, {contact.address.state} {contact.address.zip}
-              </p>
-            </motion.div>
-
-            {/* Hours */}
-            <motion.div 
-              variants={fadeInUp}
-              className="bg-card rounded-2xl p-6 shadow-card-lg border border-border/50 text-center hover:shadow-card-hover transition-shadow"
-            >
-              <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Clock className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="font-display font-bold text-foreground text-lg mb-2">Hours</h3>
-              <p className="text-muted-foreground">
-                {workingHours.weekdays}<br />
-                {workingHours.weekend}
-              </p>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* License & Map Section */}
-      <section className="section-padding bg-secondary">
+      {/* Contact Section */}
+      <section className="section-padding">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* License Info */}
+            {/* Contact Info */}
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={stagger}
             >
-              <motion.span variants={fadeInUp} className="badge-accent mb-4 inline-block">
-                Licensed & Insured
-              </motion.span>
-              <motion.h2 variants={fadeInUp} className="text-foreground mb-6">
-                Trusted Carrier
+              <motion.h2 variants={fadeInUp} className="text-foreground mb-4">
+                Still have a question?
               </motion.h2>
-              <motion.p variants={fadeInUp} className="text-muted-foreground text-lg mb-8">
-                {siteConfig.company.name} is a fully licensed and insured motor carrier, registered with the Federal Motor Carrier Safety Administration (FMCSA).
-              </motion.p>
-              
-              <motion.div variants={fadeInUp} className="grid grid-cols-2 gap-4 mb-8">
-                <div className="p-6 rounded-2xl bg-card border border-border/50">
-                  <p className="text-sm text-muted-foreground mb-1">USDOT Number</p>
-                  <p className="text-2xl font-display font-bold text-foreground">{licenses.usdot}</p>
-                </div>
-                <div className="p-6 rounded-2xl bg-card border border-border/50">
-                  <p className="text-sm text-muted-foreground mb-1">MC Number</p>
-                  <p className="text-2xl font-display font-bold text-foreground">{licenses.mc}</p>
-                </div>
-              </motion.div>
 
-              <motion.div variants={fadeInUp}>
-                <Button 
-                  asChild 
-                  size="lg"
-                  className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+              <motion.div variants={stagger} className="space-y-6 mb-8">
+                {/* Address */}
+                <motion.div 
+                  variants={fadeInUp}
+                  className="flex items-start gap-4 p-6 rounded-2xl bg-card border border-border/50"
                 >
-                  <Link to="/get-a-quote" className="flex items-center gap-2">
-                    Get a Free Quote
-                    <ArrowRight className="h-5 w-5" />
-                  </Link>
-                </Button>
-              </motion.div>
-            </motion.div>
-
-            {/* Map Placeholder */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="bg-muted rounded-3xl h-full min-h-[400px] flex items-center justify-center border border-border/50 overflow-hidden">
-                <div className="text-center p-8">
-                  <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <MapPin className="h-8 w-8 text-accent" />
+                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <MapPin className="h-6 w-6 text-accent" />
                   </div>
-                  <p className="text-foreground font-semibold text-lg mb-2">
-                    {contact.address.city}, {contact.address.state}
-                  </p>
-                  <p className="text-muted-foreground mb-4">
-                    {contact.address.street}, {contact.address.zip}
-                  </p>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="rounded-xl"
-                  >
+                  <div>
+                    <h3 className="font-display font-bold text-foreground mb-1">Address:</h3>
+                    <p className="text-muted-foreground">
+                      {contact.address.street},<br />
+                      {contact.address.city}, {contact.address.state} {contact.address.zip}
+                    </p>
                     <a 
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         `${contact.address.street}, ${contact.address.city}, ${contact.address.state} ${contact.address.zip}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-accent hover:underline mt-2 font-medium"
                     >
-                      Open in Google Maps
-                      <ArrowRight className="ml-2 h-4 w-4" />
+                      Direction
+                      <ArrowRight className="h-4 w-4" />
                     </a>
+                  </div>
+                </motion.div>
+
+                {/* Phone */}
+                <motion.div 
+                  variants={fadeInUp}
+                  className="flex items-start gap-4 p-6 rounded-2xl bg-card border border-border/50"
+                >
+                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Phone className="h-6 w-6 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-foreground mb-1">Call Us:</h3>
+                    <a 
+                      href={`tel:${contact.phoneRaw}`}
+                      className="text-xl font-bold text-accent hover:underline"
+                    >
+                      {contact.phone}
+                    </a>
+                  </div>
+                </motion.div>
+
+                {/* Email */}
+                <motion.div 
+                  variants={fadeInUp}
+                  className="flex items-start gap-4 p-6 rounded-2xl bg-card border border-border/50"
+                >
+                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Mail className="h-6 w-6 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-foreground mb-1">Email:</h3>
+                    <a 
+                      href={`mailto:${contact.email}`}
+                      className="text-accent hover:underline font-medium break-all"
+                    >
+                      {contact.email}
+                    </a>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+
+            {/* Contact Form */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+            >
+              <div className="bg-card rounded-3xl p-8 shadow-card-lg border border-border/50">
+                <h3 className="text-xl font-display font-bold text-foreground mb-2">
+                  Get In Touch
+                </h3>
+                <p className="text-muted-foreground mb-6">
+                  Fill out the form and one of our experts will contact you as soon as possible.
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Contact Type */}
+                  <div className="mb-4">
+                    <RadioGroup 
+                      value={contactType} 
+                      onValueChange={setContactType}
+                      className="flex gap-4"
+                    >
+                      {["Driver", "Partner", "Customer"].map((type) => (
+                        <div key={type} className="flex items-center space-x-2">
+                          <RadioGroupItem value={type.toLowerCase()} id={`contact-${type.toLowerCase()}`} />
+                          <Label htmlFor={`contact-${type.toLowerCase()}`} className="cursor-pointer">{type}</Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName">First Name</Label>
+                      <Input id="firstName" placeholder="First Name" className="h-12 rounded-xl" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName">Last Name</Label>
+                      <Input id="lastName" placeholder="Last Name" className="h-12 rounded-xl" required />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number *</Label>
+                    <Input id="phone" type="tel" placeholder="Phone Number" className="h-12 rounded-xl" required />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="message">Your message (optional)</Label>
+                    <Textarea id="message" placeholder="Your message" rows={4} className="rounded-xl resize-none" />
+                  </div>
+
+                  {/* SMS Consent */}
+                  <div className="flex items-start space-x-3 p-4 bg-muted rounded-xl">
+                    <Checkbox 
+                      id="smsConsent" 
+                      checked={smsConsent}
+                      onCheckedChange={(checked) => setSmsConsent(checked as boolean)}
+                    />
+                    <Label htmlFor="smsConsent" className="text-sm text-muted-foreground cursor-pointer leading-relaxed">
+                      I agree to be contacted by {siteConfig.company.name} via SMS. To opt-out, you can reply 'stop' at any time. <Link to="/privacy-policy" className="text-accent hover:underline">Privacy Policy</Link>
+                    </Label>
+                  </div>
+
+                  <Button 
+                    type="submit" 
+                    size="lg"
+                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-14 text-lg font-semibold"
+                  >
+                    Get a quote
+                    <Send className="ml-2 h-5 w-5" />
                   </Button>
-                </div>
+                </form>
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-padding">
-        <div className="container">
-          <motion.div 
-            className="bg-primary rounded-3xl p-8 md:p-12 lg:p-16 text-center relative overflow-hidden"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute inset-0" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-              }} />
-            </div>
-            <div className="relative z-10">
-              <motion.h2 variants={fadeInUp} className="text-primary-foreground mb-4">
-                Ready to Ship?
-              </motion.h2>
-              <motion.p variants={fadeInUp} className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto">
-                Get started with your freight shipment today. Our team is standing by to help you get a competitive quote.
-              </motion.p>
-              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  asChild 
-                  size="lg"
-                  className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14 font-semibold"
-                >
-                  <Link to="/get-a-quote" className="flex items-center gap-2">
-                    Get Free Quote
-                    <ArrowRight className="h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button 
-                  asChild 
-                  size="lg"
-                  className="bg-primary-foreground/10 backdrop-blur border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground hover:text-primary text-lg px-8 h-14 font-semibold"
-                >
-                  <a href={`tel:${contact.phoneRaw}`}>
-                    <Phone className="h-5 w-5 mr-2" />
-                    Call Now
-                  </a>
-                </Button>
-              </motion.div>
-            </div>
-          </motion.div>
         </div>
       </section>
     </Layout>

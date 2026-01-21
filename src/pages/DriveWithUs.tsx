@@ -1,10 +1,16 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle, Truck, DollarSign, Heart, Calendar, ArrowRight, Shield, MapPin, Clock } from "lucide-react";
+import { CheckCircle, Send, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { siteConfig } from "@/config/siteConfig";
-import driverImage from "@/assets/driver-portrait.jpg";
+import { useToast } from "@/hooks/use-toast";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -20,288 +26,287 @@ const stagger = {
 };
 
 const DriveWithUs = () => {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
+  const [eligibility, setEligibility] = useState("");
+  const [experience, setExperience] = useState("");
+  const [licenseType, setLicenseType] = useState("");
+  const [endorsements, setEndorsements] = useState<string[]>([]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    setIsSubmitting(false);
+    setSubmitted(true);
+    toast({
+      title: "Application Received!",
+      description: "Our recruiting team will contact you within 24-48 hours.",
+    });
+  };
+
+  const handleEndorsementChange = (endorsement: string, checked: boolean) => {
+    if (checked) {
+      setEndorsements([...endorsements, endorsement]);
+    } else {
+      setEndorsements(endorsements.filter(e => e !== endorsement));
+    }
+  };
+
+  if (submitted) {
+    return (
+      <Layout>
+        <section className="min-h-screen flex items-center justify-center pt-32 pb-20">
+          <motion.div 
+            className="max-w-lg mx-auto text-center px-4"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-8">
+              <CheckCircle className="h-10 w-10 text-accent" />
+            </div>
+            <h1 className="text-foreground mb-4">Thank You for Applying!</h1>
+            <p className="text-muted-foreground text-lg mb-8">
+              We've received your application. Our recruiting team will review your 
+              information and contact you within 24-48 hours.
+            </p>
+            <div className="p-6 rounded-2xl bg-secondary mb-8">
+              <p className="text-foreground font-medium mb-2">
+                Have questions?
+              </p>
+              <a 
+                href={`tel:${siteConfig.contact.phoneRaw}`}
+                className="text-2xl text-accent font-bold hover:underline"
+              >
+                {siteConfig.contact.phone}
+              </a>
+            </div>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+              <Link to="/">Return to Home</Link>
+            </Button>
+          </motion.div>
+        </section>
+      </Layout>
+    );
+  }
+
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-primary overflow-hidden">
+      <section className="relative bg-primary pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }} />
         </div>
-        
-        <div className="container relative z-10 pt-32 pb-20">
+        <div className="container relative z-10">
           <motion.div 
-            className="max-w-3xl"
+            className="max-w-2xl"
             initial="hidden"
             animate="visible"
             variants={stagger}
           >
             <motion.span variants={fadeInUp} className="badge-accent mb-6 inline-block">
-              Now Hiring Drivers
+              Apply to drive
             </motion.span>
             <motion.h1 variants={fadeInUp} className="text-primary-foreground mb-6">
-              Build Your Career With{" "}
-              <span className="text-accent">{siteConfig.company.name}</span>
+              Thank you for your interest in {siteConfig.company.name}
             </motion.h1>
-            <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-primary-foreground/80 mb-10 max-w-2xl leading-relaxed">
-              Join one of the most respected trucking companies in the industry. 
-              We offer competitive pay, excellent benefits, and treat our drivers like family.
+            <motion.p variants={fadeInUp} className="text-xl text-primary-foreground/80">
+              To apply for a driving position, please complete this form to have a recruiter contact you about our driver opportunities.
             </motion.p>
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                asChild 
-                size="lg" 
-                className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14 shadow-lg shadow-accent/30 font-semibold"
-              >
-                <a href={`mailto:${siteConfig.contact.email}?subject=Driver Application`} className="flex items-center gap-2">
-                  Apply Now
-                  <ArrowRight className="h-5 w-5" />
-                </a>
-              </Button>
-              <Button 
-                asChild 
-                size="lg"
-                className="bg-primary-foreground/10 backdrop-blur border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground hover:text-primary text-lg px-8 h-14 font-semibold"
-              >
-                <a href={`tel:${siteConfig.contact.phoneRaw}`}>
-                  Call Recruiting
-                </a>
-              </Button>
-            </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Quick Stats */}
-      <section className="relative -mt-16 z-20 pb-16">
-        <div className="container">
-          <motion.div 
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {[
-              { icon: DollarSign, value: "Top Pay", label: "Competitive CPM" },
-              { icon: Calendar, value: "Weekly", label: "Home Time" },
-              { icon: Truck, value: "2022+", label: "Model Trucks" },
-              { icon: Heart, value: "Full", label: "Benefits Package" },
-            ].map((stat, index) => (
-              <motion.div 
-                key={index}
-                variants={fadeInUp}
-                className="bg-card rounded-2xl p-6 shadow-card-lg border border-border/50 text-center"
-              >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-3">
-                  <stat.icon className="h-6 w-6 text-accent" />
-                </div>
-                <p className="text-2xl font-display font-bold text-foreground">{stat.value}</p>
-                <p className="text-muted-foreground text-sm">{stat.label}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
+      {/* Application Form */}
       <section className="section-padding">
         <div className="container">
           <motion.div 
-            className="text-center max-w-2xl mx-auto mb-16"
+            className="max-w-3xl mx-auto"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
           >
-            <motion.span variants={fadeInUp} className="badge-accent mb-4 inline-block">
-              Driver Benefits
-            </motion.span>
-            <motion.h2 variants={fadeInUp} className="text-foreground mb-4">
-              We Invest In Our Drivers
-            </motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg">
-              Because they are the backbone of our company. Here's what you'll enjoy when you join our team.
-            </motion.p>
-          </motion.div>
-
-          <motion.div 
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-4"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {siteConfig.driverBenefits.map((benefit, index) => (
-              <motion.div 
-                key={index}
-                variants={fadeInUp}
-                className="flex items-center gap-4 p-5 rounded-2xl bg-card border border-border/50 shadow-card hover:shadow-card-hover transition-shadow"
-              >
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="h-5 w-5 text-accent" />
-                </div>
-                <span className="text-foreground font-medium">{benefit}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Why Join Section */}
-      <section className="section-padding bg-secondary">
-        <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={stagger}
-              className="order-2 lg:order-1"
-            >
-              <motion.span variants={fadeInUp} className="badge-accent mb-4 inline-block">
-                Why Join Us
-              </motion.span>
-              <motion.h2 variants={fadeInUp} className="text-foreground mb-6">
-                Why Drivers Choose {siteConfig.company.name}
-              </motion.h2>
+            <motion.div variants={fadeInUp} className="bg-card rounded-3xl p-8 md:p-10 shadow-card-lg border border-border/50">
+              <h2 className="text-2xl font-display font-bold text-foreground mb-8">
+                Drive For Us
+              </h2>
               
-              <motion.div variants={stagger} className="space-y-6">
-                {[
-                  {
-                    icon: DollarSign,
-                    title: "Competitive Pay",
-                    description: "Top-tier per-mile rates with performance bonuses and consistent miles to maximize your earnings."
-                  },
-                  {
-                    icon: Truck,
-                    title: "Modern Equipment",
-                    description: "Drive late-model trucks (2022 and newer) equipped with the latest safety and comfort features."
-                  },
-                  {
-                    icon: Calendar,
-                    title: "Home Time",
-                    description: "We understand family matters. Enjoy regular home time and flexible scheduling options."
-                  },
-                  {
-                    icon: Heart,
-                    title: "Great Benefits",
-                    description: "Comprehensive health, dental, and vision insurance plus 401(k) with company match."
-                  },
-                ].map((item, index) => (
-                  <motion.div 
-                    key={index} 
-                    variants={fadeInUp}
-                    className="flex gap-5 p-5 rounded-2xl bg-card border border-border/50 shadow-card"
-                  >
-                    <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                      <item.icon className="h-7 w-7 text-accent" />
+              <form onSubmit={handleSubmit} className="space-y-8">
+                {/* Personal Information */}
+                <div>
+                  <h3 className="text-lg font-display font-bold text-foreground mb-4">
+                    Personal Information
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName">First Name *</Label>
+                      <Input 
+                        id="firstName" 
+                        required 
+                        placeholder="First Name"
+                        className="h-12 rounded-xl"
+                      />
                     </div>
-                    <div>
-                      <h3 className="font-display font-bold text-foreground mb-1">
-                        {item.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Input 
+                        id="lastName" 
+                        required 
+                        placeholder="Last Name"
+                        className="h-12 rounded-xl"
+                      />
                     </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="order-1 lg:order-2"
-            >
-              <div className="bg-card rounded-3xl p-8 shadow-card-lg border border-border/50">
-                <div className="rounded-2xl overflow-hidden mb-6">
-                  <img 
-                    src={driverImage} 
-                    alt="Professional truck driver"
-                    className="w-full h-auto"
-                  />
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email *</Label>
+                      <Input 
+                        id="email" 
+                        type="email"
+                        required 
+                        placeholder="Email"
+                        className="h-12 rounded-xl"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone *</Label>
+                      <Input 
+                        id="phone" 
+                        type="tel"
+                        required 
+                        placeholder="Phone Number"
+                        className="h-12 rounded-xl"
+                      />
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-display font-bold text-foreground mb-4">
-                  Requirements
-                </h3>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "Valid Class A CDL",
-                    "Minimum 2 years OTR experience",
-                    "Clean driving record",
-                    "Pass DOT physical and drug screen",
-                    "No DUI/DWI in last 5 years",
-                    "Must be at least 23 years old",
-                  ].map((req, index) => (
-                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
-                      <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="h-4 w-4 text-accent" />
+
+                <div className="h-px bg-border" />
+
+                {/* General Information */}
+                <div>
+                  <h3 className="text-lg font-display font-bold text-foreground mb-6">
+                    General Information
+                  </h3>
+                  
+                  <div className="space-y-6">
+                    {/* US Employment Eligibility */}
+                    <div className="space-y-3">
+                      <Label className="text-foreground">
+                        Are you legally eligible for employment in the United States? *
+                      </Label>
+                      <RadioGroup value={eligibility} onValueChange={setEligibility} className="flex gap-6">
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="yes" id="eligibility-yes" />
+                          <Label htmlFor="eligibility-yes" className="cursor-pointer">Yes</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="no" id="eligibility-no" />
+                          <Label htmlFor="eligibility-no" className="cursor-pointer">No</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    {/* Experience */}
+                    <div className="space-y-3">
+                      <Label className="text-foreground">
+                        Do you have any Experience on the relevant vehicle? *
+                      </Label>
+                      <RadioGroup value={experience} onValueChange={setExperience} className="flex gap-6">
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="yes" id="experience-yes" />
+                          <Label htmlFor="experience-yes" className="cursor-pointer">Yes</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="partner" id="experience-partner" />
+                          <Label htmlFor="experience-partner" className="cursor-pointer">Partner</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="no" id="experience-no" />
+                          <Label htmlFor="experience-no" className="cursor-pointer">No</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    {/* License Type */}
+                    <div className="space-y-3">
+                      <Label className="text-foreground">Current license type *</Label>
+                      <Select value={licenseType} onValueChange={setLicenseType}>
+                        <SelectTrigger className="h-12 rounded-xl">
+                          <SelectValue placeholder="Select license type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="class-a">Class A CDL</SelectItem>
+                          <SelectItem value="class-b">Class B CDL</SelectItem>
+                          <SelectItem value="no-license">No license, but would like to obtain one</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Endorsements */}
+                    <div className="space-y-3">
+                      <Label className="text-foreground">
+                        Which endorsements do you currently possess?
+                      </Label>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {["Doubles", "Triples", "HazMat", "None"].map((endorsement) => (
+                          <div key={endorsement} className="flex items-center space-x-2">
+                            <Checkbox 
+                              id={`endorsement-${endorsement}`}
+                              checked={endorsements.includes(endorsement)}
+                              onCheckedChange={(checked) => handleEndorsementChange(endorsement, checked as boolean)}
+                            />
+                            <Label 
+                              htmlFor={`endorsement-${endorsement}`} 
+                              className="cursor-pointer text-sm"
+                            >
+                              {endorsement}
+                            </Label>
+                          </div>
+                        ))}
                       </div>
-                      {req}
-                    </li>
-                  ))}
-                </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="h-px bg-border" />
+
+                {/* SMS Consent */}
+                <div className="flex items-start space-x-3 p-4 bg-muted rounded-xl">
+                  <Checkbox 
+                    id="smsConsent" 
+                    checked={smsConsent}
+                    onCheckedChange={(checked) => setSmsConsent(checked as boolean)}
+                  />
+                  <Label htmlFor="smsConsent" className="text-sm text-muted-foreground cursor-pointer leading-relaxed">
+                    I agree to be contacted by {siteConfig.company.name} via SMS. To opt-out, you can reply 'stop' at any time. <Link to="/privacy-policy" className="text-accent hover:underline">Privacy Policy</Link>
+                  </Label>
+                </div>
+
                 <Button 
-                  asChild 
+                  type="submit" 
                   size="lg" 
                   className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-14 text-lg font-semibold"
+                  disabled={isSubmitting}
                 >
-                  <a href={`mailto:${siteConfig.contact.email}?subject=Driver Application`} className="flex items-center justify-center gap-2">
-                    Start Your Application
-                    <ArrowRight className="h-5 w-5" />
-                  </a>
+                  {isSubmitting ? (
+                    "Submitting..."
+                  ) : (
+                    <>
+                      Submit Application
+                      <Send className="ml-2 h-5 w-5" />
+                    </>
+                  )}
                 </Button>
-              </div>
+              </form>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact CTA */}
-      <section className="section-padding">
-        <div className="container">
-          <motion.div 
-            className="bg-primary rounded-3xl p-8 md:p-12 lg:p-16 text-center relative overflow-hidden"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute inset-0" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-              }} />
-            </div>
-            <div className="relative z-10">
-              <motion.h2 variants={fadeInUp} className="text-primary-foreground mb-4">
-                Have Questions?
-              </motion.h2>
-              <motion.p variants={fadeInUp} className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto">
-                Our recruiting team is here to answer any questions you may have about 
-                joining the {siteConfig.company.name} family.
-              </motion.p>
-              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  asChild 
-                  size="lg"
-                  className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg px-8 h-14 font-semibold"
-                >
-                  <a href={`tel:${siteConfig.contact.phoneRaw}`} className="flex items-center gap-2">
-                    Call {siteConfig.contact.phone}
-                  </a>
-                </Button>
-                <Button 
-                  asChild 
-                  size="lg"
-                  className="bg-primary-foreground/10 backdrop-blur border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground hover:text-primary text-lg px-8 h-14 font-semibold"
-                >
-                  <Link to="/contacts">Contact Us</Link>
-                </Button>
-              </motion.div>
-            </div>
           </motion.div>
         </div>
       </section>
