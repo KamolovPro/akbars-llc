@@ -45,6 +45,65 @@ export const siteConfig = {
     dispatch: "24/7 Dispatch Available",
   },
 
+  // ===========================================
+  // COLOR SCHEME CONFIGURATION
+  // All values in HSL format: "hue saturation% lightness%"
+  // Example: "215 55% 18%" = Deep Navy Blue
+  // ===========================================
+  colors: {
+    // Light Mode
+    light: {
+      // Primary color - Main brand color (headers, buttons, etc.)
+      // Deep Navy Blue for trust & authority
+      primary: "215 55% 18%",
+      primaryForeground: "0 0% 100%",
+
+      // Accent color - Action elements (CTA buttons, highlights)
+      // Vibrant Orange for energy & action
+      accent: "24 100% 50%",
+      accentForeground: "0 0% 100%",
+
+      // Background colors
+      background: "210 25% 98%",
+      foreground: "215 30% 12%",
+
+      // Card backgrounds
+      card: "0 0% 100%",
+      cardForeground: "215 30% 12%",
+
+      // Secondary/Muted backgrounds
+      secondary: "210 20% 96%",
+      secondaryForeground: "215 30% 20%",
+      muted: "210 18% 94%",
+      mutedForeground: "215 12% 50%",
+
+      // Borders
+      border: "214 25% 90%",
+    },
+
+    // Dark Mode
+    dark: {
+      primary: "24 100% 50%",
+      primaryForeground: "215 35% 8%",
+
+      accent: "24 100% 50%",
+      accentForeground: "215 35% 8%",
+
+      background: "215 35% 8%",
+      foreground: "210 20% 96%",
+
+      card: "215 30% 12%",
+      cardForeground: "210 20% 96%",
+
+      secondary: "215 30% 16%",
+      secondaryForeground: "210 20% 92%",
+      muted: "215 28% 14%",
+      mutedForeground: "210 15% 55%",
+
+      border: "215 28% 18%",
+    },
+  },
+
   // Driver Benefits (for Drive With Us page)
   driverBenefits: [
     "Competitive pay per mile",
