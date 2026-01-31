@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { CheckCircle, Send, Phone, Clock, Shield } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { siteConfig } from "@/config/siteConfig";
 import { useToast } from "@/hooks/use-toast";
+import { SmsConsentCheckbox } from "@/components/forms/SmsConsentCheckbox";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -244,16 +243,10 @@ const GetAQuote = () => {
                   </div>
 
                   {/* SMS Consent */}
-                  <div className="flex items-start space-x-3 p-4 bg-muted rounded-xl">
-                    <Checkbox 
-                      id="smsConsent" 
-                      checked={smsConsent}
-                      onCheckedChange={(checked) => setSmsConsent(checked as boolean)}
-                    />
-                    <Label htmlFor="smsConsent" className="text-sm text-muted-foreground cursor-pointer leading-relaxed">
-                      I agree to be contacted by {siteConfig.company.name} via SMS. To opt-out, you can reply 'stop' at any time. <Link to="/privacy-policy" className="text-accent hover:underline">Privacy Policy</Link>
-                    </Label>
-                  </div>
+                  <SmsConsentCheckbox 
+                    checked={smsConsent}
+                    onCheckedChange={setSmsConsent}
+                  />
 
                   <Button 
                     type="submit" 

@@ -68,12 +68,7 @@ export function Header() {
             <span className={`font-display text-xl font-bold transition-colors ${
               scrolled ? "text-foreground" : "text-white"
             }`}>
-              Fair and Fast
-            </span>
-            <span className={`text-xs font-medium transition-colors ${
-              scrolled ? "text-muted-foreground" : "text-white/70"
-            }`}>
-              Logistics
+              {siteConfig.company.name}
             </span>
           </div>
         </Link>
