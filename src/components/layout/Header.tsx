@@ -57,15 +57,15 @@ export function Header() {
       </div>
 
       {/* Main nav */}
-      <nav className="container flex h-20 items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
+      <nav className="container flex h-16 md:h-20 items-center justify-between px-4 md:px-6">
+        <Link to="/" className="flex items-center gap-2 md:gap-3 group">
           <div className="relative">
-            <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Truck className="h-7 w-7 text-accent-foreground" />
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-accent rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Truck className="h-5 w-5 md:h-7 md:w-7 text-accent-foreground" />
             </div>
           </div>
           <div className="flex flex-col">
-            <span className={`font-display text-xl font-bold transition-colors ${
+            <span className={`font-display text-base md:text-xl font-bold transition-colors truncate max-w-[150px] sm:max-w-none ${
               scrolled ? "text-foreground" : "text-white"
             }`}>
               {siteConfig.company.name}

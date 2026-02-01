@@ -17,23 +17,23 @@ export function Footer() {
     <footer className="bg-primary text-primary-foreground">
       {/* CTA Section */}
       <div className="border-b border-primary-foreground/10">
-        <div className="container py-16">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="container py-10 md:py-16 px-4 md:px-6">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-8 text-center lg:text-left">
             <div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold mb-2">
                 Ready to Ship?
               </h2>
-              <p className="text-primary-foreground/70 text-lg">
+              <p className="text-primary-foreground/70 text-base md:text-lg">
                 Get your free quote in minutes and experience reliable freight delivery.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Button 
                 asChild 
                 size="lg"
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 md:px-8 w-full sm:w-auto"
               >
-                <Link to="/get-a-quote" className="flex items-center gap-2">
+                <Link to="/get-a-quote" className="flex items-center justify-center gap-2">
                   Get Free Quote
                   <ArrowRight className="h-5 w-5" />
                 </Link>
@@ -42,9 +42,9 @@ export function Footer() {
                 asChild 
                 size="lg"
                 variant="outline"
-                className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold px-8"
+                className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold px-6 md:px-8 w-full sm:w-auto"
               >
-                <a href={`tel:${contact.phoneRaw}`}>
+                <a href={`tel:${contact.phoneRaw}`} className="flex items-center justify-center">
                   <Phone className="h-5 w-5 mr-2" />
                   Call Now
                 </a>
@@ -55,20 +55,19 @@ export function Footer() {
       </div>
 
       {/* Main Footer */}
-      <div className="container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="container py-10 md:py-16 px-4 md:px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           {/* Company Info */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center">
-                <Truck className="h-7 w-7 text-accent-foreground" />
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-3 mb-4 md:mb-6">
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-accent rounded-xl flex items-center justify-center">
+                <Truck className="h-5 w-5 md:h-7 md:w-7 text-accent-foreground" />
               </div>
               <div>
-                <span className="font-display text-xl font-bold">Fair and Fast</span>
-                <p className="text-xs text-primary-foreground/60">Logistics</p>
+                <span className="font-display text-lg md:text-xl font-bold">{company.name}</span>
               </div>
             </div>
-            <p className="text-primary-foreground/70 mb-6 leading-relaxed">
+            <p className="text-primary-foreground/70 mb-4 md:mb-6 leading-relaxed text-sm md:text-base">
               {company.description}
             </p>
             <div className="flex gap-3">
@@ -185,9 +184,9 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-primary-foreground/10">
-        <div className="container py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/60">
-          <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
-          <div className="flex gap-8">
+        <div className="container py-4 md:py-6 px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 text-xs md:text-sm text-primary-foreground/60">
+          <p className="text-center md:text-left">© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+          <div className="flex gap-4 md:gap-8">
             <Link to="/terms-and-conditions" className="hover:text-accent transition-colors">
               Terms & Conditions
             </Link>
