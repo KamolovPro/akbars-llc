@@ -62,33 +62,33 @@ const DriveWithUs = () => {
   if (submitted) {
     return (
       <Layout>
-        <section className="min-h-screen flex items-center justify-center pt-32 pb-20">
+        <section className="min-h-screen flex items-center justify-center pt-24 md:pt-32 pb-16 md:pb-20">
           <motion.div 
             className="max-w-lg mx-auto text-center px-4"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-8">
-              <CheckCircle className="h-10 w-10 text-accent" />
+            <div className="w-16 h-16 md:w-20 md:h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8">
+              <CheckCircle className="h-8 w-8 md:h-10 md:w-10 text-accent" />
             </div>
-            <h1 className="text-foreground mb-4">Thank You for Applying!</h1>
-            <p className="text-muted-foreground text-lg mb-8">
+            <h1 className="text-foreground mb-4 text-3xl md:text-4xl lg:text-5xl">Thank You for Applying!</h1>
+            <p className="text-muted-foreground text-base md:text-lg mb-6 md:mb-8">
               We've received your application. Our recruiting team will review your 
               information and contact you within 24-48 hours.
             </p>
-            <div className="p-6 rounded-2xl bg-secondary mb-8">
-              <p className="text-foreground font-medium mb-2">
+            <div className="p-4 md:p-6 rounded-2xl bg-secondary mb-6 md:mb-8">
+              <p className="text-foreground font-medium mb-2 text-sm md:text-base">
                 Have questions?
               </p>
               <a 
                 href={`tel:${siteConfig.contact.phoneRaw}`}
-                className="text-2xl text-accent font-bold hover:underline"
+                className="text-xl md:text-2xl text-accent font-bold hover:underline"
               >
                 {siteConfig.contact.phone}
               </a>
             </div>
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 w-full sm:w-auto">
               <Link to="/">Return to Home</Link>
             </Button>
           </motion.div>
@@ -100,26 +100,26 @@ const DriveWithUs = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative bg-primary pt-32 pb-20 overflow-hidden">
+      <section className="relative bg-primary pt-24 md:pt-32 pb-12 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }} />
         </div>
-        <div className="container relative z-10">
+        <div className="container relative z-10 px-4 md:px-6">
           <motion.div 
             className="max-w-2xl"
             initial="hidden"
             animate="visible"
             variants={stagger}
           >
-            <motion.span variants={fadeInUp} className="badge-accent mb-6 inline-block">
+            <motion.span variants={fadeInUp} className="badge-accent mb-4 md:mb-6 inline-block text-sm">
               Apply to drive
             </motion.span>
-            <motion.h1 variants={fadeInUp} className="text-primary-foreground mb-6">
+            <motion.h1 variants={fadeInUp} className="text-primary-foreground mb-4 md:mb-6 text-3xl md:text-4xl lg:text-5xl">
               Thank you for your interest in {siteConfig.company.name}
             </motion.h1>
-            <motion.p variants={fadeInUp} className="text-xl text-primary-foreground/80">
+            <motion.p variants={fadeInUp} className="text-base md:text-xl text-primary-foreground/80">
               To apply for a driving position, please complete this form to have a recruiter contact you about our driver opportunities.
             </motion.p>
           </motion.div>
@@ -127,8 +127,8 @@ const DriveWithUs = () => {
       </section>
 
       {/* Application Form */}
-      <section className="section-padding">
-        <div className="container">
+      <section className="py-12 md:py-20 lg:py-28">
+        <div className="container px-4 md:px-6">
           <motion.div 
             className="max-w-3xl mx-auto"
             initial="hidden"
@@ -136,54 +136,54 @@ const DriveWithUs = () => {
             viewport={{ once: true }}
             variants={stagger}
           >
-            <motion.div variants={fadeInUp} className="bg-card rounded-3xl p-8 md:p-10 shadow-card-lg border border-border/50">
-              <h2 className="text-2xl font-display font-bold text-foreground mb-8">
+            <motion.div variants={fadeInUp} className="bg-card rounded-2xl md:rounded-3xl p-5 md:p-8 lg:p-10 shadow-card-lg border border-border/50">
+              <h2 className="text-xl md:text-2xl font-display font-bold text-foreground mb-6 md:mb-8">
                 Drive For Us
               </h2>
               
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
                 {/* Personal Information */}
                 <div>
-                  <h3 className="text-lg font-display font-bold text-foreground mb-4">
+                  <h3 className="text-base md:text-lg font-display font-bold text-foreground mb-3 md:mb-4">
                     Personal Information
                   </h3>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name *</Label>
+                      <Label htmlFor="firstName" className="text-sm md:text-base">First Name *</Label>
                       <Input 
                         id="firstName" 
                         required 
                         placeholder="First Name"
-                        className="h-12 rounded-xl"
+                        className="h-11 md:h-12 rounded-xl text-base"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Label htmlFor="lastName" className="text-sm md:text-base">Last Name *</Label>
                       <Input 
                         id="lastName" 
                         required 
                         placeholder="Last Name"
-                        className="h-12 rounded-xl"
+                        className="h-11 md:h-12 rounded-xl text-base"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email">Email *</Label>
+                      <Label htmlFor="email" className="text-sm md:text-base">Email *</Label>
                       <Input 
                         id="email" 
                         type="email"
                         required 
                         placeholder="Email"
-                        className="h-12 rounded-xl"
+                        className="h-11 md:h-12 rounded-xl text-base"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="phone">Phone *</Label>
+                      <Label htmlFor="phone" className="text-sm md:text-base">Phone *</Label>
                       <Input 
                         id="phone" 
                         type="tel"
                         required 
                         placeholder="Phone Number"
-                        className="h-12 rounded-xl"
+                        className="h-11 md:h-12 rounded-xl text-base"
                       />
                     </div>
                   </div>
@@ -193,54 +193,54 @@ const DriveWithUs = () => {
 
                 {/* General Information */}
                 <div>
-                  <h3 className="text-lg font-display font-bold text-foreground mb-6">
+                  <h3 className="text-base md:text-lg font-display font-bold text-foreground mb-4 md:mb-6">
                     General Information
                   </h3>
                   
-                  <div className="space-y-6">
+                  <div className="space-y-5 md:space-y-6">
                     {/* US Employment Eligibility */}
                     <div className="space-y-3">
-                      <Label className="text-foreground">
+                      <Label className="text-foreground text-sm md:text-base">
                         Are you legally eligible for employment in the United States? *
                       </Label>
-                      <RadioGroup value={eligibility} onValueChange={setEligibility} className="flex gap-6">
+                      <RadioGroup value={eligibility} onValueChange={setEligibility} className="flex gap-4 md:gap-6">
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="yes" id="eligibility-yes" />
-                          <Label htmlFor="eligibility-yes" className="cursor-pointer">Yes</Label>
+                          <Label htmlFor="eligibility-yes" className="cursor-pointer text-sm md:text-base">Yes</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="no" id="eligibility-no" />
-                          <Label htmlFor="eligibility-no" className="cursor-pointer">No</Label>
+                          <Label htmlFor="eligibility-no" className="cursor-pointer text-sm md:text-base">No</Label>
                         </div>
                       </RadioGroup>
                     </div>
 
                     {/* Experience */}
                     <div className="space-y-3">
-                      <Label className="text-foreground">
+                      <Label className="text-foreground text-sm md:text-base">
                         Do you have any Experience on the relevant vehicle? *
                       </Label>
-                      <RadioGroup value={experience} onValueChange={setExperience} className="flex gap-6">
+                      <RadioGroup value={experience} onValueChange={setExperience} className="flex flex-wrap gap-4 md:gap-6">
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="yes" id="experience-yes" />
-                          <Label htmlFor="experience-yes" className="cursor-pointer">Yes</Label>
+                          <Label htmlFor="experience-yes" className="cursor-pointer text-sm md:text-base">Yes</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="partner" id="experience-partner" />
-                          <Label htmlFor="experience-partner" className="cursor-pointer">Partner</Label>
+                          <Label htmlFor="experience-partner" className="cursor-pointer text-sm md:text-base">Partner</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="no" id="experience-no" />
-                          <Label htmlFor="experience-no" className="cursor-pointer">No</Label>
+                          <Label htmlFor="experience-no" className="cursor-pointer text-sm md:text-base">No</Label>
                         </div>
                       </RadioGroup>
                     </div>
 
                     {/* License Type */}
                     <div className="space-y-3">
-                      <Label className="text-foreground">Current license type *</Label>
+                      <Label className="text-foreground text-sm md:text-base">Current license type *</Label>
                       <Select value={licenseType} onValueChange={setLicenseType}>
-                        <SelectTrigger className="h-12 rounded-xl">
+                        <SelectTrigger className="h-11 md:h-12 rounded-xl text-base">
                           <SelectValue placeholder="Select license type" />
                         </SelectTrigger>
                         <SelectContent>
@@ -253,10 +253,10 @@ const DriveWithUs = () => {
 
                     {/* Endorsements */}
                     <div className="space-y-3">
-                      <Label className="text-foreground">
+                      <Label className="text-foreground text-sm md:text-base">
                         Which endorsements do you currently possess?
                       </Label>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
                         {["Doubles", "Triples", "HazMat", "None"].map((endorsement) => (
                           <div key={endorsement} className="flex items-center space-x-2">
                             <Checkbox 
@@ -266,7 +266,7 @@ const DriveWithUs = () => {
                             />
                             <Label 
                               htmlFor={`endorsement-${endorsement}`} 
-                              className="cursor-pointer text-sm"
+                              className="cursor-pointer text-xs md:text-sm"
                             >
                               {endorsement}
                             </Label>
@@ -288,7 +288,7 @@ const DriveWithUs = () => {
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-14 text-lg font-semibold"
+                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 md:h-14 text-base md:text-lg font-semibold"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
@@ -296,7 +296,7 @@ const DriveWithUs = () => {
                   ) : (
                     <>
                       Submit Application
-                      <Send className="ml-2 h-5 w-5" />
+                      <Send className="ml-2 h-4 w-4 md:h-5 md:w-5" />
                     </>
                   )}
                 </Button>
