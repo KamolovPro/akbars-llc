@@ -13,8 +13,8 @@ export const siteConfig = {
   contact: {
     phone: "331-258-8880",
     phoneRaw: "+13312588880",
-    email: "dispatch@fairandfastlogistics.com",
-    dispatchEmail: "dispatch@fairandfastlogistics.com",
+    email: "mail@fairandfastlogistics.com",
+    dispatchEmail: "email@fairandfastlogistics.com",
     address: {
       street: "123 W Washington St, Ste 323",
       city: "Oswego",
