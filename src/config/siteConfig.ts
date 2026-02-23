@@ -50,57 +50,61 @@ export const siteConfig = {
   // All values in HSL format: "hue saturation% lightness%"
   // Example: "215 55% 18%" = Deep Navy Blue
   // ===========================================
-  colors: {
+colors: {
     // Light Mode
     light: {
-      // Primary color - Main brand color (headers, buttons, etc.)
-      // Deep Navy Blue for trust & authority
-      primary: "215 55% 18%",
+      // Основной цвет бренда - Глубокий темно-синий из логотипа
+      primary: "220 45% 15%", 
       primaryForeground: "0 0% 100%",
 
-      // Accent color - Action elements (CTA buttons, highlights)
-      // Vibrant Orange for energy & action
-      accent: "24 100% 50%",
+      // Акцентный цвет - Насыщенный красный из кабины грузовика
+      accent: "0 100% 45%",
       accentForeground: "0 0% 100%",
 
-      // Background colors
-      background: "210 25% 98%",
-      foreground: "215 30% 12%",
+      // Фон - Чистый белый или очень светло-серый
+      background: "0 0% 98%",
+      foreground: "220 45% 10%",
 
-      // Card backgrounds
+      // Карточки
       card: "0 0% 100%",
-      cardForeground: "215 30% 12%",
+      cardForeground: "220 45% 15%",
 
-      // Secondary/Muted backgrounds
-      secondary: "210 20% 96%",
-      secondaryForeground: "215 30% 20%",
-      muted: "210 18% 94%",
-      mutedForeground: "215 12% 50%",
+      // Вторичные/Приглушенные тона (на базе синего)
+      secondary: "220 15% 94%",
+      secondaryForeground: "220 45% 20%",
+      muted: "220 10% 90%",
+      mutedForeground: "220 20% 45%",
 
-      // Borders
-      border: "214 25% 90%",
+      // Границы
+      border: "220 20% 88%",
     },
 
     // Dark Mode
     dark: {
-      primary: "24 100% 50%",
-      primaryForeground: "215 35% 8%",
+      // В темной теме основной акцент можно сделать на красный
+      primary: "0 100% 45%",
+      primaryForeground: "0 0% 100%",
 
-      accent: "24 100% 50%",
-      accentForeground: "215 35% 8%",
+      // Акцент (кнопки, выделение)
+      accent: "0 100% 45%",
+      accentForeground: "0 0% 100%",
 
-      background: "215 35% 8%",
-      foreground: "210 20% 96%",
+      // Фон - Очень темный синий (почти черный)
+      background: "220 45% 6%",
+      foreground: "0 0% 95%",
 
-      card: "215 30% 12%",
-      cardForeground: "210 20% 96%",
+      // Карточки
+      card: "220 40% 10%",
+      cardForeground: "0 0% 95%",
 
-      secondary: "215 30% 16%",
-      secondaryForeground: "210 20% 92%",
-      muted: "215 28% 14%",
-      mutedForeground: "210 15% 55%",
+      // Вторичные тона для темной темы
+      secondary: "220 30% 15%",
+      secondaryForeground: "0 0% 90%",
+      muted: "220 25% 12%",
+      mutedForeground: "220 10% 60%",
 
-      border: "215 28% 18%",
+      // Границы
+      border: "220 30% 18%",
     },
   },
 
