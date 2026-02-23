@@ -4,38 +4,38 @@
 export const siteConfig = {
   // Company Information
   company: {
-    name: "Fair and Fast Logistics",
+    name: "Akbars LLC",
     tagline: "Cost-effective logistics solutions",
     description: "We've built a reputation for providing reliable, efficient, and cost-effective logistics solutions to businesses of all sizes.",
   },
 
   // Contact Information
   contact: {
-    phone: "331-258-8880",
-    phoneRaw: "+13312588880",
-    email: "mail@fairandfastlogistics.com",
-    dispatchEmail: "email@fairandfastlogistics.com",
+    phone: "425-307-9191",
+    phoneRaw: "+14253079191",
+    email: "dispatch@akbarslls.com",
+    dispatchEmail: "dispatch@akbarslls.com",
     address: {
-      street: "123 W Washington St, Ste 323",
-      city: "Oswego",
-      state: "IL",
-      zip: "60543",
+      street: "2034 210th Cir NE",
+      city: "Sammamish",
+      state: "WA",
+      zip: "98074",
       country: "USA",
     },
   },
 
   // License Numbers
   licenses: {
-    usdot: "4152133",
-    mc: "1604573",
+    usdot: "4127160",
+    mc: "1579634",
   },
 
   // Social Media Links
   social: {
-    facebook: "https://facebook.com/fairandfastlogistics",
-    linkedin: "https://linkedin.com/company/fairandfastlogistics",
-    twitter: "https://twitter.com/fairfastlogis",
-    instagram: "https://instagram.com/fairandfastlogistics",
+    facebook: "https://facebook.com/#",
+    linkedin: "https://linkedin.com/company/#",
+    twitter: "https://twitter.com/#",
+    instagram: "https://instagram.com/#",
   },
 
   // Working Hours
