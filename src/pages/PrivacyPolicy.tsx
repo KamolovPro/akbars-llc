@@ -102,8 +102,7 @@ const PrivacyPolicy = () => {
                   Important SMS Privacy Notice
                 </h3>
                 <p className="font-medium">
-                  SMS consent and phone numbers collected for SMS communication purposes will not be 
-                  shared with any third party or affiliates for marketing purposes.
+                  Mobile Opt in, SMS Consent,  and phone numbers collected for SMS communication purposes will not be shared with any third party and affiliates for marketing purposes.
                 </p>
                 <p className="mt-3 text-sm">
                   Phone numbers obtained through SMS opt-in are used solely for the purpose of providing 
