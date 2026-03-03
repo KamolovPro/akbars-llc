@@ -171,6 +171,17 @@ const TermsAndConditions = () => {
                 mobile carrier for receiving SMS messages.
               </p>
 
+              <h3 className="text-lg font-display font-medium text-foreground mt-6 mb-3">
+                7.8 Standard Messaging Disclosures:
+              </h3>
+              <p>
+                <li>Message and data rates may apply.</li>
+                <li>You can opt out at any time by texting "STOP."</li>
+                <li>For assistance, text "HELP" or visit our {" "}<Link to="/privacy-policy" className="text-accent hover:underline">Privacy Policy</Link>
+                {" "}page and{" "} <Link to="/terms-and-conditions" className="text-accent hover:underline">Terms & Conditions</Link> pages.</li>
+                <li>Message frequency may vary</li>
+              </p>
+
               <h2 className="text-xl font-display font-semibold text-foreground mt-8 mb-4">
                 8. Modifications
               </h2>
