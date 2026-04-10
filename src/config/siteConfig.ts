@@ -13,8 +13,8 @@ export const siteConfig = {
   contact: {
     phone: "425-307-9191",
     phoneRaw: "+14253079191",
-    email: "dispatch@akbarslls.com",
-    dispatchEmail: "dispatch@akbarslls.com",
+    email: "dispatch@akbarsllc.com",
+    dispatchEmail: "dispatch@akbarsllc.com",
     address: {
       street: "2034 210th Cir NE",
       city: "Sammamish",
