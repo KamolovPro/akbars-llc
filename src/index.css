@@ -2,52 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');
 
-/* TransLogix Design System - Premium Trucking Company */
+/* EL ROI TRUCKING Design System - Emerald & Gold */
 
 @layer base {
   :root {
-    /* Core brand colors - Deep Navy & Vibrant Orange */
-    --background: 210 25% 98%;
-    --foreground: 215 30% 12%;
+    /* Core brand colors - Deep Emerald & Warm Gold */
+    --background: 40 30% 98%;
+    --foreground: 162 40% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 30% 12%;
+    --card-foreground: 162 50% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 30% 12%;
+    --popover-foreground: 162 50% 12%;
 
-    /* Primary - Deep Navy Blue (Trust & Authority) */
-    --primary: 215 55% 18%;
+    /* Primary - Deep Emerald Green (Growth & Reliability) */
+    --primary: 162 60% 14%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Cool Gray */
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 215 30% 20%;
+    /* Secondary - Soft Sage */
+    --secondary: 160 18% 94%;
+    --secondary-foreground: 162 45% 16%;
 
     /* Muted tones */
-    --muted: 210 18% 94%;
-    --muted-foreground: 215 12% 50%;
+    --muted: 155 14% 91%;
+    --muted-foreground: 160 14% 40%;
 
-    /* Accent - Vibrant Orange (Energy & Action) */
-    --accent: 24 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent - Warm Gold (Value & Excellence) */
+    --accent: 40 95% 48%;
+    --accent-foreground: 162 60% 10%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 25% 90%;
-    --input: 214 25% 90%;
-    --ring: 24 100% 50%;
+    --border: 155 16% 87%;
+    --input: 155 16% 87%;
+    --ring: 40 95% 48%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     /* Custom tokens */
-    --hero-overlay: linear-gradient(135deg, hsl(215 55% 12% / 0.85) 0%, hsl(215 45% 22% / 0.75) 100%);
-    --card-shadow: 0 4px 24px -4px hsl(215 55% 18% / 0.08);
-    --card-shadow-hover: 0 12px 40px -8px hsl(215 55% 18% / 0.15);
-    --card-shadow-lg: 0 20px 50px -12px hsl(215 55% 18% / 0.2);
+    --hero-overlay: linear-gradient(160deg, hsl(162 60% 8% / 0.88) 0%, hsl(162 45% 18% / 0.7) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(162 60% 14% / 0.08);
+    --card-shadow-hover: 0 12px 40px -8px hsl(162 60% 14% / 0.15);
+    --card-shadow-lg: 0 20px 50px -12px hsl(162 60% 14% / 0.2);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -60,33 +60,33 @@
   }
 
   .dark {
-    --background: 215 35% 8%;
-    --foreground: 210 20% 96%;
+    --background: 165 45% 6%;
+    --foreground: 40 20% 95%;
 
-    --card: 215 30% 12%;
-    --card-foreground: 210 20% 96%;
+    --card: 163 40% 9%;
+    --card-foreground: 40 20% 95%;
 
-    --popover: 215 30% 12%;
-    --popover-foreground: 210 20% 96%;
+    --popover: 163 40% 9%;
+    --popover-foreground: 40 20% 95%;
 
-    --primary: 24 100% 50%;
-    --primary-foreground: 215 35% 8%;
+    --primary: 40 95% 52%;
+    --primary-foreground: 162 60% 8%;
 
-    --secondary: 215 30% 16%;
-    --secondary-foreground: 210 20% 92%;
+    --secondary: 160 30% 13%;
+    --secondary-foreground: 40 15% 90%;
 
-    --muted: 215 28% 14%;
-    --muted-foreground: 210 15% 55%;
+    --muted: 160 25% 11%;
+    --muted-foreground: 150 10% 60%;
 
-    --accent: 24 100% 50%;
-    --accent-foreground: 215 35% 8%;
+    --accent: 40 95% 52%;
+    --accent-foreground: 162 60% 8%;
 
     --destructive: 0 62% 30%;
-    --destructive-foreground: 210 20% 96%;
+    --destructive-foreground: 40 20% 95%;
 
-    --border: 215 28% 18%;
-    --input: 215 28% 18%;
-    --ring: 24 100% 50%;
+    --border: 160 25% 16%;
+    --input: 160 25% 16%;
+    --ring: 40 95% 52%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -135,7 +135,7 @@
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-orange-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-amber-300;
   }
 
   .section-padding {
@@ -177,7 +177,7 @@
 
   /* Badge styles */
   .badge-accent {
-    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-accent/10 text-accent;
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold border border-accent/40 bg-accent/10 text-accent uppercase tracking-widest;
   }
 }
 

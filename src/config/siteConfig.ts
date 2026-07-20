@@ -4,30 +4,30 @@
 export const siteConfig = {
   // Company Information
   company: {
-    name: "Akbars LLC",
-    tagline: "Cost-effective logistics solutions",
-    description: "We've built a reputation for providing reliable, efficient, and cost-effective logistics solutions to businesses of all sizes.",
+    name: "EL ROI TRUCKING INC",
+    tagline: "Dependable freight solutions across America",
+    description: "We deliver reliable, efficient, and cost-effective trucking services with a personal touch — treating every load like it's our own.",
   },
 
   // Contact Information
   contact: {
-    phone: "425-307-9191",
-    phoneRaw: "+14253079191",
-    email: "dispatch@akbarsllc.com",
-    dispatchEmail: "dispatch@akbarsllc.com",
+    phone: "(760) 623-9032",
+    phoneRaw: "+17606239032",
+    email: "dispatch@elroitrucking.com",
+    dispatchEmail: "dispatch@elroitrucking.com",
     address: {
-      street: "2034 210th Cir NE",
-      city: "Sammamish",
-      state: "WA",
-      zip: "98074",
+      street: "8450 G Ave Spc 19",
+      city: "Hesperia",
+      state: "CA",
+      zip: "92345",
       country: "USA",
     },
   },
 
   // License Numbers
   licenses: {
-    usdot: "4127160",
-    mc: "1579634",
+    usdot: "4282525",
+    mc: "1664987",
   },
 
   // Social Media Links
@@ -48,63 +48,63 @@ export const siteConfig = {
   // ===========================================
   // COLOR SCHEME CONFIGURATION
   // All values in HSL format: "hue saturation% lightness%"
-  // Example: "215 55% 18%" = Deep Navy Blue
+  // Example: "162 60% 14%" = Deep Emerald Green
   // ===========================================
 colors: {
     // Light Mode
     light: {
-      // Основной цвет бренда - Глубокий темно-синий из логотипа
-      primary: "220 45% 15%", 
+      // Основной цвет бренда - Глубокий изумрудно-зеленый
+      primary: "162 60% 14%",
       primaryForeground: "0 0% 100%",
 
-      // Акцентный цвет - Насыщенный красный из кабины грузовика
-      accent: "0 100% 45%",
-      accentForeground: "0 0% 100%",
+      // Акцентный цвет - Теплое золото
+      accent: "40 95% 48%",
+      accentForeground: "162 60% 10%",
 
-      // Фон - Чистый белый или очень светло-серый
-      background: "0 0% 98%",
-      foreground: "220 45% 10%",
+      // Фон - Теплый почти белый
+      background: "40 30% 98%",
+      foreground: "162 40% 10%",
 
       // Карточки
       card: "0 0% 100%",
-      cardForeground: "220 45% 15%",
+      cardForeground: "162 50% 12%",
 
-      // Вторичные/Приглушенные тона (на базе синего)
-      secondary: "220 15% 94%",
-      secondaryForeground: "220 45% 20%",
-      muted: "220 10% 90%",
-      mutedForeground: "220 20% 45%",
+      // Вторичные/Приглушенные тона (на базе зеленого)
+      secondary: "160 18% 94%",
+      secondaryForeground: "162 45% 16%",
+      muted: "155 14% 91%",
+      mutedForeground: "160 14% 40%",
 
       // Границы
-      border: "220 20% 88%",
+      border: "155 16% 87%",
     },
 
     // Dark Mode
     dark: {
-      // В темной теме основной акцент можно сделать на красный
-      primary: "0 100% 45%",
-      primaryForeground: "0 0% 100%",
+      // В темной теме основной акцент - золото
+      primary: "40 95% 52%",
+      primaryForeground: "162 60% 8%",
 
       // Акцент (кнопки, выделение)
-      accent: "0 100% 45%",
-      accentForeground: "0 0% 100%",
+      accent: "40 95% 52%",
+      accentForeground: "162 60% 8%",
 
-      // Фон - Очень темный синий (почти черный)
-      background: "220 45% 6%",
-      foreground: "0 0% 95%",
+      // Фон - Очень темный зеленый (почти черный)
+      background: "165 45% 6%",
+      foreground: "40 20% 95%",
 
       // Карточки
-      card: "220 40% 10%",
-      cardForeground: "0 0% 95%",
+      card: "163 40% 9%",
+      cardForeground: "40 20% 95%",
 
       // Вторичные тона для темной темы
-      secondary: "220 30% 15%",
-      secondaryForeground: "0 0% 90%",
-      muted: "220 25% 12%",
-      mutedForeground: "220 10% 60%",
+      secondary: "160 30% 13%",
+      secondaryForeground: "40 15% 90%",
+      muted: "160 25% 11%",
+      mutedForeground: "150 10% 60%",
 
       // Границы
-      border: "220 30% 18%",
+      border: "160 25% 16%",
     },
   },
 
@@ -142,10 +142,10 @@ colors: {
 
   // Stats for homepage
   stats: [
-    { value: "6+", label: "Years of Experience" },
-    { value: "10000+", label: "Cargos Delivered" },
-    { value: "99%", label: "US ZIP Codes Covered" },
-    { value: "100+", label: "Newest Trucks in Fleet" },
+    { value: "24/7", label: "Dispatch Support" },
+    { value: "48", label: "States Covered" },
+    { value: "99%", label: "On-Time Delivery" },
+    { value: "100%", label: "Safety Commitment" },
   ],
 
   // FAQ items
@@ -159,7 +159,7 @@ colors: {
       answer: "Our dedicated dispatch team is available 24/7 to assist with any inquiries or issues. We provide real-time support to ensure your operations run smoothly."
     },
     {
-      question: "What types of trucks are in the Fair and Fast Logistics fleet?",
+      question: "What types of trucks are in the EL ROI TRUCKING fleet?",
       answer: "Our fleet consists of modern, well-maintained trucks including dry vans, refrigerated trailers, and flatbeds. All trucks are equipped with the latest safety and tracking technology."
     },
     {

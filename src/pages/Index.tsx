@@ -65,7 +65,7 @@ const Index = () => {
               variants={fadeInUp}
               className="text-white mb-4 md:mb-6 text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
             >
-              Move Forward
+              Driven to Deliver
             </motion.h1>
 
             <motion.p 
